@@ -6,12 +6,14 @@ import ProductSection from "../components/ProductSection";
 
 
 
-function Home({allProducts}) {
+
+
+function Home({allProducts, deleteProduct,editProduct}) {
 
 
   return (
     <>
-        <ProductSection allProducts={allProducts} />  
+        <ProductSection allProducts={allProducts} deleteProduct={deleteProduct} editProduct={editProduct} />  
 
     </>
     

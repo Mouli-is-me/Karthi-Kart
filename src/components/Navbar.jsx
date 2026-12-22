@@ -1,44 +1,44 @@
 import React from "react";
-import "../Styles/TopBar.css";
+import { Link, useLocation } from "react-router-dom";
+import { PlusCircle, Store, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-function Navbar() {
+const Navbar = () => {
+  const { pathname } = useLocation();
+
   return (
-    <>
-      <div className="navbar">
-        <div className="navbar-button">
-          <div className="box-size">
-            <a href="/" className="navbar-link">          
-            <button>Home</button>
-          </a>
-          </div>
-          <div className="box-size">
-            <h3>Fashion</h3>
-          </div>
-          <div className="box-size">
-            <h3>Mobiles</h3>
-          </div>
-          <div className="box-size">
-            <h3>Electronics</h3>
-          </div>
-          <div className="box-size">
-            <h3>Appliances</h3>
-          </div>
+    <nav className="border-b border-border bg-muted/40">
+      <div className="flex w-full items-center justify-between px-4 py-2 sm:px-8">
+        <div className="flex items-center gap-2">
+          <Button
+            render={<Link to="/" />}
+            nativeButton={false}
+            variant={pathname === "/" ? "secondary" : "ghost"}
+            size="sm"
+            className="gap-1.5"
+          >
+            <Store className="h-4 w-4" />
+            All Products
+          </Button>
+          <Button
+            render={<Link to="/add-product" />}
+            nativeButton={false}
+            variant={pathname === "/add-product" ? "secondary" : "ghost"}
+            size="sm"
+            className="gap-1.5"
+          >
+            <PlusCircle className="h-4 w-4" />
+            Add Product
+          </Button>
         </div>
-        <div className="navbar-button">
-          <div className="box-size">
-            <h3>Language</h3>
-          </div>
-          <div className="box-size">
-            <h3>Cart</h3>
-          </div>
-          <a href="/add-product" className="navbar-link">          
-            <button>Add-Product</button>
-          </a>
-          
+
+        <div className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
+          <Sparkles className="h-3.5 w-3.5 text-primary" />
+          <span>Free shipping on orders over ₹999</span>
         </div>
       </div>
-    </>
+    </nav>
   );
-}
+};
 
 export default Navbar;

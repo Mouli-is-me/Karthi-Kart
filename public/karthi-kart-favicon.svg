@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Karthi Kart favicon</title>
+  <rect width="512" height="512" rx="76" fill="#FFD400"/>
+  <!-- Speed accents -->
+  <g fill="#FFF8D9">
+    <rect x="44" y="214" width="104" height="17" rx="8.5"/>
+    <rect x="76" y="249" width="82" height="16" rx="8"/>
+    <rect x="54" y="284" width="104" height="17" rx="8.5"/>
+  </g>
+  <!-- Cart handle and basket -->
+  <g fill="#08152F">
+    <path d="M66 138h78c16 0 27 9 32 24l9 28h220c14 0 22 11 19 24l-29 122c-3 12-12 19-25 19H203l2 15h160c8 0 14 6 14 13s-6 13-14 13H190c-12 0-20-8-22-20l-5-35-43-174c-2-8-7-12-16-12H66c-11 0-19-8-19-19s8-18 19-18z"/>
+    <circle cx="207" cy="395" r="27"/>
+    <circle cx="337" cy="395" r="27"/>
+  </g>
+  <!-- Letter K -->
+  <path d="M222 193c2-7 8-11 16-11h20c10 0 15 7 12 17l-13 48 52-56c5-6 10-9 18-9h24c12 0 15 10 6 19l-66 63 58 66c8 9 4 19-8 19h-25c-8 0-13-3-18-9l-48-55-13 51c-2 8-8 13-17 13h-20c-10 0-15-7-12-17z" fill="#FFFFFF"/>
+  <!-- Wheel hubs -->
+  <g fill="#FFFFFF">
+    <circle cx="207" cy="395" r="9"/>
+    <circle cx="337" cy="395" r="9"/>
+  </g>
+  <!-- Spark accents -->
+  <g fill="#08152F">
+    <path d="M376 91c1-10 9-16 18-13 8 2 12 10 10 18l-9 34c-2 8-8 11-14 9-7-2-10-8-9-16z"/>
+    <path d="M424 113c6-7 15-7 21-1 6 6 5 14-1 20l-37 34c-7 6-15 5-19-1-5-6-3-13 3-19z"/>
+    <path d="M455 165c9-3 17 2 18 10 2 8-3 15-12 17l-30 6c-9 2-15-3-16-10-2-8 3-14 11-17z"/>
+  </g>
+</svg>

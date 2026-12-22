@@ -1,32 +1,38 @@
 
-import React from 'react'
+import React, { useState, useEffect } from "react";
 import "../Styles/AddProduct.css";
-import { useState,useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
-const AddProduct = ({addProduct}) => {
+const AddProduct = ({ allProducts, addProduct, editProduct }) => {
 
-        let a =  localStorage.getItem("products") ? JSON.parse(localStorage.getItem("products"))?.length : 1
-        console.log(a);
-      const [product, setProduct] = useState({
-        id:a,
+    const { id } = useParams();
+    const navigate = useNavigate();
+
+    const isEditing = Boolean(id);
+
+    const selectedProduct = allProducts?.find(
+        (product) => product.id === Number(id)
+    );
+
+    const [product, setProduct] = useState({
+        id: 0,
         name: "",
         price: "",
-        originalPrice:"",
+        originalPrice: "",
         offer: "",
-        description:"",
+        description: "",
         type: "",
-        Material: "",
-        image: "",
+        material: "",
+        image: ""
     });
 
-        useEffect(() => {
-        setProduct({
-            ...product,
-            id: localStorage.getItem("products") ? JSON.parse(localStorage.getItem("products")).length + 1 : 1,
-        })},[]);
+    useEffect(() => {
+        if (isEditing && selectedProduct) {
+            setProduct(selectedProduct);
+        }
+    }, [isEditing, selectedProduct]);
 
     const handleChange = (e) => {
-        e.preventDefault();
         setProduct({
             ...product,
             [e.target.name]: e.target.value
@@ -36,137 +42,157 @@ const AddProduct = ({addProduct}) => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
+        if (isEditing) {
 
-        console.log(product," the product is ");
-        addProduct(product);
+            editProduct(product);
+            alert("Product Updated Successfully!");
 
-        alert("Product Added Successfully!");
-            let a = localStorage.getItem("products") ? JSON.parse(localStorage.getItem("products")).length + 1 : 1
-        setProduct({
-            id: a,
-            name: "",
-            price: "",
-            originalPrice:"",
-            offer: "",
-            description:"",
-            type: "",
-            Material: "",
-            image: "",
-        });
+        } else {
+
+            const storedProducts = JSON.parse(
+                localStorage.getItem("products")
+            ) || [];
+
+            const newId = storedProducts.length > 0
+                ? Math.max(...storedProducts.map((p) => Number(p.id))) + 1
+                : 1;
+
+            const newProduct = {
+                ...product,
+                id: newId
+            };
+
+            addProduct(newProduct);
+            alert("Product Added Successfully!");
+        }
+
+        navigate("/");
     };
 
-    // const handleAddProduct = () => {
-    //     setAddProducts((prevProducts) => [...prevProducts, product]);
-    // }
+    if (isEditing && !selectedProduct) {
+        return <h2>Product Not Found</h2>;
+    }
 
     return (
         <>
-            
-
             <form onSubmit={handleSubmit}>
-            <div className="largeBox">
-                <div >
-                    <input
-                        className="FullBox custom-input searchbar-text "
-                        type="text"
-                        name="name"
-                        placeholder="Product Name"
-                        value={product.name}
-                        onChange={handleChange}
-                        
-                    />
-                </div>
 
-                <div className="FullBox">
-                    <div >
+                <div className="largeBox">
+
+                    <div>
                         <input
-                            className="SmallBox custom-input searchbar-text inputSize"
-                            type="number"
-                            name="price"
-                            placeholder="Offer Price"
-                            value={product.price}
+                            className="FullBox custom-input searchbar-text"
+                            type="text"
+                            name="name"
+                            placeholder="Product Name"
+                            value={product.name}
                             onChange={handleChange}
-                            
+                            required
+                        />
+                    </div>
+
+                    <div className="FullBox">
+
+                       
+                            <input
+                                className="SmallBox custom-input searchbar-text inputSize"
+                                type="number"
+                                name="price"
+                                placeholder="Offer Price"
+                                value={product.price}
+                                onChange={handleChange}
+                                required
+                            />
+                        
+                            <input
+                                className="SmallBox custom-input searchbar-text inputSize"
+                                type="number"
+                                name="originalPrice"
+                                placeholder="Original Price"
+                                value={product.originalPrice}
+                                onChange={handleChange}
+                                required
+                            />
+                        
+
+                    </div>
+
+                    <div>
+                        <input
+                            className="FullBox custom-input searchbar-text inputSize"
+                            type="number"
+                            name="offer"
+                            placeholder="Offer %"
+                            value={product.offer}
+                            onChange={handleChange}
                         />
                     </div>
 
                     <div>
                         <input
-                            className="SmallBox custom-input searchbar-text inputSize"
-                            type="number"
-                            name="originalPrice"
-                            placeholder="Original Price"
-                            value={product.originalPrice}
+                            className="FullBox custom-input searchbar-text inputSize"
+                            type="text" 
+                            name="image"
+                            placeholder="Image URL"
+                            value={product.image}
                             onChange={handleChange}
-                            
+                            required
                         />
                     </div>
-                </div>
 
-                <div>
-                    <input
-                        className="FullBox custom-input searchbar-text inputSize"
-                        type="number"
-                        name="offer"
-                        placeholder="Offer %"
-                        value={product.offer}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <div >
-                    <input
-                        className="FullBox custom-input searchbar-text inputSize"
-                        type="text"
-                        name="image"
-                        placeholder="Image URL"
-                        value={product.image}
-                        onChange={handleChange}
-                        
-                    />
-                </div>
-
-                <div >
-                    <input
-                        className="FullBox custom-input searchbar-text inputSize"
-                        type="text"
-                        name="description"
-                        placeholder="Product Description"
-                        value={product.description}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <div className="FullBox">
-                <input
-                        className="SmallBox custom-input searchbar-text "
-                        type="text"
-                        name="type"
-                        placeholder="Product type"
-                        value={product.name}
-                        onChange={handleChange}
-                            
+                    <div>
+                        <input
+                            className="FullBox custom-input searchbar-text inputSize"
+                            type="text"
+                            name="description"
+                            placeholder="Product Description"
+                            value={product.description}
+                            onChange={handleChange}
                         />
-                <input
-                        className="SmallBox custom-input searchbar-text "
-                        type="text"
-                        name="material"
-                        placeholder="Product Material"
-                        value={product.name}
-                        onChange={handleChange}
-                            
-                        />
-                </div>   
+                    </div>
 
-                <div style = {{display:"flex", justifyContent:"center", marginTop:"20px", }}>
-                    <button onClick={handleSubmit} type="submit" className = "addButton" >Add Product</button>
+                    <div className="FullBox">
+
+                        <input
+                            className="SmallBox custom-input searchbar-text"
+                            type="text"
+                            name="type"
+                            placeholder="Product type"
+                            value={product.type}
+                            onChange={handleChange}
+                        />
+
+                        <input
+                            className="SmallBox custom-input searchbar-text"
+                            type="text"
+                            name="material"
+                            placeholder="Product Material"
+                            value={product.material}
+                            onChange={handleChange}
+                        />
+
+                    </div>
+
+                    <div style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        marginTop: "20px"
+                    }}>
+
+                        <button
+                            type="submit"
+                            className="addButton"
+                        >
+                            {isEditing ? "Update Product" : "Add Product"}
+                        </button>
+
+                    </div>
+
                 </div>
-              </div> 
 
             </form>
         </>
-
-    )
-}
+    );
+};
 
 export default AddProduct;
